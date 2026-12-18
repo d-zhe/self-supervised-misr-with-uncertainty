@@ -1,0 +1,7 @@
+# Synthetic training and evaluation. Install the appropriate PyTorch build first
+# if you need a specific accelerator or CPU-only wheel.
+torch
+numpy
+scipy
+iio
+tensorboard

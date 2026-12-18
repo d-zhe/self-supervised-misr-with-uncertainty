@@ -1,0 +1,47 @@
+# Python caches and tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local environments and editor settings
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+
+# Datasets and intermediate arrays
+data/
+datasets/
+*.npy
+*.npz
+
+# Training logs and generated outputs
+TrainHistory*/
+runsSelfSR*/
+runs/
+logs/
+outputs/
+results/
+*.log
+
+# Generated model weights and checkpoints
+# Previously tracked files (e.g. FNet_pretrained/checkpoint.pth.tar)
+# are unaffected by these rules.
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+
+
+display_image/
+analysis/
+tmp_auxiliary/

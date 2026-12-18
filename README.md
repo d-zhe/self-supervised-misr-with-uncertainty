@@ -1,11 +1,11 @@
 # Self-Supervised Uncertainty Estimation For Super-Resolution of Satellite Images
 
 **Zhe Zheng · Valéry Dewil · Pablo Arias**  
-UAI 2026 · [Paper](https://proceedings.mlr.press/v337/zheng26a.html) · [PDF](https://raw.githubusercontent.com/mlresearch/v337/main/assets/zheng26a/zheng26a.pdf) · [Run an example](#evaluate-a-checkpoint) · [Citation](#citation)
+UAI 2026 · [Paper](https://proceedings.mlr.press/v337/zheng26a.html) · [PDF](https://raw.githubusercontent.com/mlresearch/v337/main/assets/zheng26a/zheng26a.pdf)  · [Poster](assets/UAI_Poster_self_supervised_uncertainty.pdf) · [Evaluation](#evaluate-a-checkpoint) · [Citation](#citation)
 
 **Can we learn where a super-resolved image is likely to be wrong without ever seeing a high-resolution target in the self-supervised training setting?**
 
-Given a burst of noisy, low-resolution satellite images of the same scene, our method reconstructs a **2× super-resolved image** and estimate **pixel-wise uncertainty**. 
+Given a burst of noisy, low-resolution satellite images of the same scene, our method reconstructs a **2× super-resolved image** and estimates **pixel-wise uncertainty**. 
 During training, one frame is held out as a self-supervised target for learning both the reconstruction and its uncertainty.
 
 ![Four low-resolution observations, self-supervised and supervised reconstructions with uncertainty maps, ground truth, reconstruction error, and a coverage plot.](assets/skysat-synthetic.png)
@@ -63,6 +63,15 @@ env CPPFLAGS="-I/opt/homebrew/include" \
     LDFLAGS="-L/opt/homebrew/lib" \
     python -m pip install -r requirements.txt
 ```
+
+## Data and pretrained models
+
+The synthetic dataset and pretrained model weights are not
+included in this release.
+
+The following sections describe the expected data formats,
+checkpoint locations, and example commands for evaluation
+and training.
 
 ## Evaluate a checkpoint
 
@@ -136,8 +145,9 @@ python simulated_data_self_uncer.py \
   --pretrained_checkpoint checkpoints/pretrained_checkpoint.pth.tar \
   --run_id awgn_example \
   --noise_model awgn \
-  --noise_range 2 15 \
-  --val_noise_level 10
+  --noise_range 5 18 \
+  --val_noise_level 10  \
+  --decoder_only 1
 ```
 
 ### Key training arguments

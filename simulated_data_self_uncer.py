@@ -1149,7 +1149,7 @@ def trainESA(args):
             )
             print("Regis Error = {:.5f}".format(mean(RegisError_Val)))
 
-        current_val = mean(ValLoss)
+        current_val = float(mean(ValLoss))
 
         schedulerDecoder.step()
         if not args.decoder_only:

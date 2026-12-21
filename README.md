@@ -1,7 +1,7 @@
 # Self-Supervised Uncertainty Estimation For Super-Resolution of Satellite Images
 
 **Zhe Zheng · Valéry Dewil · Pablo Arias**  
-UAI 2026 · [Paper](https://proceedings.mlr.press/v337/zheng26a.html) · [PDF](https://raw.githubusercontent.com/mlresearch/v337/main/assets/zheng26a/zheng26a.pdf)  · [Poster](assets/UAI_Poster_self_supervised_uncertainty.pdf) · [Evaluation](#evaluate-a-checkpoint) · [Citation](#citation)
+UAI 2026 · [Paper](https://proceedings.mlr.press/v337/zheng26a.html) · [PDF](https://raw.githubusercontent.com/mlresearch/v337/main/assets/zheng26a/zheng26a.pdf)  · [Poster](assets/UAI_Poster_self_supervised_uncertainty.pdf) · [Pretrained Model](#data-and-pretrained-models) [Evaluation](#evaluate-a-checkpoint) · [Citation](#citation)
 
 **Can we learn where a super-resolved image is likely to be wrong without ever seeing a high-resolution target in the self-supervised training setting?**
 
@@ -24,7 +24,7 @@ During training, one frame is held out as a self-supervised target for learning 
 2. **Vary the sampling grid.** At 2× super-resolution, a fixed downsampling grid would supervise just one pixel in each 2×2 block. A random shift lets all four positions receive supervision over training.
 3. **Learn the reconstruction and its uncertainty together.** We project the predicted mean and variance onto the reference grid. A Gaussian negative log-likelihood compares the prediction with the held-out observation, accounting for its noise variance.
 
-Under the observation model in the paper, the expected loss is minimized by the posterior mean and pixel-wise posterior variance. The implementation predicts the high-frequency detail component and its log variance. The full image is reconstructed by add to the detail an aligned and upsampled base component (which is not done by network).
+Under the observation model in the paper, the expected loss is minimized by the posterior mean and pixel-wise posterior variance. The implementation predicts the high-frequency detail component and its log variance. The full image is reconstructed by adding to the predicted detail component an aligned and upsampled base component (which is not done by network).
 
 ## Results on synthetic SkySat bursts
 
@@ -66,12 +66,22 @@ env CPPFLAGS="-I/opt/homebrew/include" \
 
 ## Data and pretrained models
 
-The synthetic dataset and pretrained model weights are not
-included in this release.
+The synthetic dataset is not included in this repository.
 
-The following sections describe the expected data formats,
-checkpoint locations, and example commands for evaluation
-and training.
+We provide a pretrained model for self-supervised multi-image
+super-resolution with uncertainty estimation under
+signal-dependent noise.
+
+
+To download the checkpoint, run the following commands from the
+repository root:
+
+```bash
+mkdir -p checkpoints/self_signal_dependent
+
+curl -fL https://github.com/d-zhe/self-supervised-misr-with-uncertainty/releases/download/v0.1.0/self_signal_dependent.pth.tar \
+    -o checkpoints/self_signal_dependent/best_checkpoint.pth.tar
+```
 
 ## Evaluate a checkpoint
 
@@ -87,18 +97,17 @@ Place the checkpoint at `checkpoints/awgn/best_checkpoint.pth.tar` and the test 
 
 Here `B` is the number of bursts and `T` is the maximum number of frames. The loader divides both image arrays by 3400. High-resolution references are required for this evaluation script, including its intensity correction and PSNR calculation.
 
-Run the first five bursts on CPU with additive white Gaussian noise (AWGN) at σ = 10 in the original intensity units.
+Run the first five bursts on CPU with artifical signal dependent noise.
 
 ```bash
 python eval_simulated.py \
   --checkpoint_path checkpoints \
-  --folder_name awgn \
+  --folder_name self_signal_dependent \
   --test_datapath data/test \
-  --noise_model awgn \
-  --noise_level 10 \
+  --noise_model signal_dependent \
   --device cpu \
   --max_bursts 5 \
-  --output-dir outputs/awgn_5
+  --output-dir outputs/signal_dependent_5
 ```
 
 ### Key evaluation arguments
@@ -147,7 +156,7 @@ python simulated_data_self_uncer.py \
   --noise_model awgn \
   --noise_range 5 18 \
   --val_noise_level 10  \
-  --decoder_only 1
+  --decoder_only 0
 ```
 
 ### Key training arguments
